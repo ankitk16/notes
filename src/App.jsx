@@ -1,10 +1,26 @@
 import Note from "./components/Note"
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import axios from 'axios'
 
-const App = (props) => {  
+const App = (props) => {
+  
+  //vars
   const [notes, setNotes] = useState(props.notes)
-  const [newNote, setNewNote] = useState('a new note...')
+  const [newNote, setNewNote] = useState('')
+  const [showAll, setShowAll] = useState(true)
 
+  //use effect
+  useEffect(() => {
+    console.log('effect')
+    axios
+      .get('http://localhost:3001/notes')
+      .then(response => {
+        console.log('promise fulfilled')
+        setNotes(response.data)
+      })   
+  }, [])
+
+  //new notehandler
   const addNote = (event) => {
     event.preventDefault()
     const noteObject = {
@@ -16,24 +32,36 @@ const App = (props) => {
     setNewNote('')
   }
 
+  //set state of new_note
   const handleNoteChange = (event) =>{
     console.log(event.target.value)
     setNewNote(event.target.value)
   }
 
+  //log
   console.log("App working till return entry")
 
+  //important versus all
+  const handleShow = () => setShowAll(!showAll)
+  const notesToShow = showAll 
+                      ? notes
+                      : notes.filter(note => note.important === true)
+
+  //main html generator
   return (
     <div>
       <h1>Notes</h1>
+      <div>
+        <button onClick={handleShow}> show {!showAll ? 'all' : 'important'} </button>
+      </div>
       <ul>
-        {notes.map(note =>
+        {notesToShow.map(note =>
           <Note key={note.id} note={note} />
         )}
       </ul>
       <form onSubmit={addNote}>
         <input  value={newNote} onChange={handleNoteChange}/>
-        <button type="submit"> save</button>
+        <button type="submit"> save </button>
       </form>
     </div>
   )
