@@ -3,7 +3,7 @@
     {
       "id": "1",
       "content": "HTML is easy",
-      "important": true
+      "important": false
     },
     {
       "id": "2",
@@ -14,6 +14,31 @@
       "id": "3",
       "content": "GET and POST are the most important methods of HTTP protocol",
       "important": true
+    },
+    {
+      "id": "5jjJdWmQNkY",
+      "important": true
+    },
+    {
+      "content": "REST is important.",
+      "important": true,
+      "id": "71aizvSNBMo"
+    },
+    {
+      "content": "Node.js is nice.",
+      "important": false,
+      "id": "MI0hu1mnTa4"
+    },
+    {
+      "content": "Hiya",
+      "important": false,
+      "id": "5fnM89fVO3k"
+    },
+    {
+      "content": "Hello Moto",
+      "important": false,
+      "id": "mIa9YEZzKrE"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

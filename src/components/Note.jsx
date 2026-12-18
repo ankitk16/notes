@@ -1,7 +1,11 @@
+const Note = ({note, toggleImportance}) => {
+  const label = note.importannt
+                ? 'make not important' : 'make important'
 
-const Note = ({note}) => {
   return(
-    <li>{note.content}</li>
+    <li className="note">
+      {note.content} <button onClick={toggleImportance}> {label}</button>
+    </li>
   )
 }
 
